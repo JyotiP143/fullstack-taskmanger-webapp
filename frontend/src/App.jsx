@@ -1,10 +1,10 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useContext } from 'react';
-import { AuthContext } from './context/AuthContext';
 import { Toaster } from 'react-hot-toast';
+import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import { AuthContext } from './context/AuthContext';
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
-import Navbar from './components/Navbar';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
@@ -18,7 +18,7 @@ function App() {
       <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
         <Toaster position="top-right" />
         <Navbar />
-        <main className="container mx-auto p-4 md:p-8 pt-20">
+        <main className="container mx-auto p-4 md:p-8 pt-[66px]">
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route path="/" element={
