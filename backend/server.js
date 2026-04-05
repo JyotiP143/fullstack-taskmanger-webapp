@@ -10,8 +10,16 @@ const taskRoutes = require('./routes/taskRoutes');
 require('./utils/cronJobs');
 
 const app = express();
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+  origin: "*",
+  credentials: true
+}));
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("API is running...");
+});
 
 // Routes
 app.use('/api/auth', authRoutes);

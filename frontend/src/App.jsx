@@ -18,7 +18,8 @@ function App() {
       <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
         <Toaster position="top-right" />
         <Navbar />
-        <main className="container mx-auto p-4 md:p-8 pt-[66px]">
+        <br></br> <br></br>
+        <main className="container mx-auto p-4 md:p-8">
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route path="/" element={

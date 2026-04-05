@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
-import api from '../services/api';
-import KanbanBoard from '../components/KanbanBoard';
-import Analytics from '../components/Analytics';
-import TaskModal from '../components/TaskModal';
-import { Plus, Sparkles, Filter } from 'lucide-react';
+import { Filter, Plus, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import Analytics from '../components/Analytics';
+import KanbanBoard from '../components/KanbanBoard';
+import TaskModal from '../components/TaskModal';
+import api from '../services/api';
 
 const Dashboard = () => {
   const [tasks, setTasks] = useState([]);
@@ -31,6 +31,7 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
@@ -122,6 +123,7 @@ const Dashboard = () => {
             return prev.map(t => currentIds.includes(t._id) ? newTasks.find(n => n._id === t._id) : t);
           });
           if(analytics) {
+             const currentIds = newTasks.map(t => t._id);
              const comp = tasks.map(t => currentIds.includes(t._id) ? newTasks.find(n => n._id === t._id) : t).filter(t => t.status==='Completed').length;
              const inProg = tasks.map(t => currentIds.includes(t._id) ? newTasks.find(n => n._id === t._id) : t).filter(t => t.status==='In Progress').length;
              const pend = tasks.map(t => currentIds.includes(t._id) ? newTasks.find(n => n._id === t._id) : t).filter(t => t.status==='Pending').length;
